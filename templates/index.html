@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #64748b;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dbe2ea;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            color: #64748b;
+            background: #f8fafc;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media(max-width: 750px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <h1>Inventory Management System</h1>
+        <p>Manage your products and stock efficiently.</p>
+    </header>
+
+    <section class="card">
+        <h2>Add New Product</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form action="/add" method="POST">
+            <div class="form-grid">
+                <input type="number" name="product_id"
+                       placeholder="Product ID" required>
+
+                <input type="text" name="name"
+                       placeholder="Product Name" required>
+
+                <input type="number" step="0.01" name="price"
+                       placeholder="Price" required>
+
+                <input type="number" name="quantity"
+                       placeholder="Quantity" required>
+            </div>
+
+            <button class="add-btn" type="submit">
+                Add Product
+            </button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Product Inventory</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.product_id }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.price }}</td>
+                    <td>{{ product.quantity }}</td>
+                    
+<td>
+    <form action="/update/{{ product.product_id }}" method="POST">
+        <input type="number" step="0.01" name="price"
+               value="{{ product.price }}" required>
+
+        <input type="number" name="quantity"
+               value="{{ product.quantity }}" min="0" required>
+
+        <button class="add-btn" type="submit">
+            Update
+        </button>
+    </form>
+
+    <form action="/delete/{{ product.product_id }}" method="POST">
+        <button class="delete-btn" type="submit">
+            Delete
+        </button>
+    </form>
+</td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No products available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+</body>
+</html>

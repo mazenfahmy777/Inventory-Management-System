@@ -1,0 +1,21 @@
+[
+  "tests/test_inventory.py::test_add_duplicate_product",
+  "tests/test_inventory.py::test_add_product",
+  "tests/test_inventory.py::test_invalid_product_price",
+  "tests/test_inventory.py::test_negative_stock",
+  "tests/test_inventory.py::test_remove_product",
+  "tests/test_inventory.py::test_search_product",
+  "tests/test_inventory.py::test_update_product",
+  "tests/test_inventory.py::test_update_product_invalid_price",
+  "tests/test_inventory.py::test_update_product_negative_quantity",
+  "tests/test_inventory.py::test_update_product_not_found",
+  "tests/test_inventory.py::test_update_product_price",
+  "tests/test_inventory.py::test_update_stock",
+  "tests/test_main.py::test_add_product",
+  "tests/test_main.py::test_add_product_invalid",
+  "tests/test_main.py::test_delete_product",
+  "tests/test_main.py::test_delete_product_not_found",
+  "tests/test_main.py::test_home",
+  "tests/test_main.py::test_update_product",
+  "tests/test_main.py::test_update_product_invalid"
+]
