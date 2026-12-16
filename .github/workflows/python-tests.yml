@@ -2,12 +2,16 @@
 name: Inventory Management System CI
 
 on:
-  push:
-  branches: [main, master, 'feature/**']
+   push:
+    branches:
+      - main
+      - master
+      - 'feature/**'
 
   pull_request:
-    branches: [main, master]
-
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
