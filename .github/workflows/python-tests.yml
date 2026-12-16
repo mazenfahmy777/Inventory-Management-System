@@ -34,6 +34,9 @@ jobs:
           pip install -r requirements.txt
           pip install pytest pytest-cov
 
+      - name: Build Application
+        run: |
+          python -m compileall -q app 
       - name: Run Automated Tests
         run: |
           python -m pytest -v
